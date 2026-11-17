@@ -1,11 +1,12 @@
 import axios from 'axios';
 import { useLoaderStore } from '../store/loaderStore';
 import { useAuthStore } from '../store/authStore';
+import { BASE_URL } from '../config/constants';
 
 const SLOW_THRESHOLD_MS = 1200;
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
