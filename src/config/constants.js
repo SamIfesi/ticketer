@@ -1,4 +1,20 @@
-export const BASE_URL = import.meta.env.VITE_API_URL;
+// The auth cookie is only sent when the API shares the page's registrable
+// domain, so the API URL is chosen from the host the page is served on.
+// VITE_API_URL is the default (and what local dev uses);
+// VITE_API_URL_COM_NG overrides it on *.ticketer.com.ng.
+export function resolveApiUrl() {
+  const host =
+    typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  const isComNg =
+    host === 'ticketer.com.ng' || host.endsWith('.ticketer.com.ng');
+
+  if (isComNg && import.meta.env.VITE_API_URL_COM_NG) {
+    return import.meta.env.VITE_API_URL_COM_NG;
+  }
+  return import.meta.env.VITE_API_URL;
+}
+
+export const BASE_URL = resolveApiUrl();
 // Temporary payout mode. 'split' = Paystack pays organizers directly
 // (Starter Business). Must match PAYOUT_MODE on the backend .env.
 export const SPLIT_MODE = import.meta.env.VITE_PAYOUT_MODE === 'split';
