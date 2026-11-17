@@ -16,8 +16,10 @@ export const useAuthStore = create(
       isVerified: false,
       isLoggingOut: false,
       _hasHydrated: false,
+      sessionChecked: false,
 
       setHasHydrated: (val) => set({ _hasHydrated: val }),
+      setSessionChecked: (val) => set({ sessionChecked: val }),
 
       setAuth: ({ user, isVerified }) =>
         set({
