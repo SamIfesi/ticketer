@@ -38,8 +38,8 @@ const AuthService = {
     }
   },
 
-  async me() {
-    const response = await api.get('/auth/me');
+  async me(config = {}) {
+    const response = await api.get('/auth/me', config);
     return response.data.data; // returns {user}
   },
 
