@@ -207,24 +207,24 @@ export function useAuth() {
   }, [navigate, setLoggingOut, clearAuth]);
 
   const rehydrate = useCallback(async () => {
-    if (user) return; // already have user, skip
+    // if (user) return; // already have user, skip
+    if (!token) return; 
     try {
       const data = await AuthService.me();
       setAuth({
         user: data.user,
-        token: token ?? null, // keep existing token if we had one; cookie covers the rest
+        // token: token ?? null, // keep existing token if we had one; cookie covers the rest
         isVerified: Boolean(data.user?.email_verified),
       });
-    } catch {
-      if (token || user) {
-        clearAuth();
-      }
+    } catch (err) {
+      if (err?.response?.status === 401)  clearAuth();      
     }
-  }, [token, user, clearAuth, setAuth]);
+  }, [token, clearAuth, setAuth]);
+  // }, [token, user, clearAuth, setAuth]);
 
-  useEffect(() => {
-    rehydrate();
-  }, [rehydrate]);
+  // useEffect(() => {
+  //   rehydrate();
+  // }, [rehydrate]);
 
   // FORGOTTON PASSWORD IMPLEMENTATION HOOKS
   const forgotPassword = useCallback(
