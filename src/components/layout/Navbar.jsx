@@ -18,10 +18,9 @@ import { ROLES, NAV_GROUPS, PROFILE_MENU } from '../../config/constants';
 import Dropdown from '../ui/Dropdown';
 import logo from '/assets/icons/logo.svg';
 
-// ─── helpers ────────────────────────────────────────────────────────────────
-
 function isRoleAllowed(group, role, isLoggedIn) {
   if (group.requireAuth && !isLoggedIn) return false;
+  if (group.guestOnly && isLoggedIn) return false;
   if (!group.roles || group.roles.length === 0) return true;
   return group.roles.includes(role);
 }
@@ -97,6 +96,24 @@ function NavGroupTab({ group, role, isLoggedIn }) {
         <ChevronDown size={13} strokeWidth={2} className="mt-px opacity-60" />
       </button>
     </Dropdown>
+  );
+}
+
+function NavLinkTab({ group }) {
+  const location = useLocation();
+  const isActive =
+    location.pathname === group.to ||
+    location.pathname.startsWith(group.to + '/');
+
+  return (
+    <Link
+      to={group.to}
+      className={`px-1 py-1 text-sm font-medium transition-colors duration-150 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
+        isActive ? 'text-accent' : 'text-secondary hover:text-primary'
+      }`}
+    >
+      {group.label}
+    </Link>
   );
 }
 
@@ -184,7 +201,9 @@ function ThemeToggleButton({ onNavigate }) {
 
 function NotificationBell() {
   const token = useAuthStore((state) => state.token);
-  const { unreadCount } = useNotifications(token ? { pollInterval: 15000 }:{});
+  const { unreadCount } = useNotifications(
+    token ? { pollInterval: 15000 } : {}
+  );
 
   return (
     <Link
@@ -278,14 +297,18 @@ export default function Navbar({ onMenuClick }) {
           className="hidden md:flex items-center gap-1"
           aria-label="Primary navigation"
         >
-          {visibleGroups.map((group) => (
-            <NavGroupTab
-              key={group.id}
-              group={group}
-              role={role}
-              isLoggedIn={isLoggedIn}
-            />
-          ))}
+          {visibleGroups.map((group) =>
+            group.to ? (
+              <NavLinkTab key={group.id} group={group} />
+            ) : (
+              <NavGroupTab
+                key={group.id}
+                group={group}
+                role={role}
+                isLoggedIn={isLoggedIn}
+              />
+            )
+          )}
         </nav>
 
         {/* ── Right-side controls ── */}
