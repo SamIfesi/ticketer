@@ -24,7 +24,10 @@ import {
   CreditCard,
   BarChart3,
   Handshake,
-  Lock, Sparkles, Gavel,
+  Lock,
+  Sparkles,
+  Gavel,
+  Mail,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { useAuth } from '../../hooks/useAuth';
@@ -258,6 +261,13 @@ export default function Sidebar({ isOpen, onClose }) {
                 label="About Us"
                 onClick={onClose}
                 active={isActive('/about')}
+              />
+              <NavItem
+                to="/contact"
+                icon={Mail}
+                label="Contact Us"
+                onClick={onClose}
+                active={isActive('/contact')}
               />
               <NavItem
                 to="/how-it-works"
