@@ -8,45 +8,61 @@ import {
   Heart,
   Users,
   TrendingUp,
-  MapPin,
   ArrowRight,
+  Target,
+  Eye,
+  Lightbulb,
+  Scale,
+  BadgeCheck,
 } from 'lucide-react';
 import Navbar from '../../components/layout/Navbar';
 import Sidebar from '../../components/layout/Sidebar';
 import Footer from '../../components/layout/Footer';
 import { useAuthStore } from '../../store/authStore';
 
-const STATS = [
-  { label: 'Events hosted', value: '1,200+' },
-  { label: 'Tickets sold', value: '48,000+' },
-  { label: 'Active organisers', value: '340+' },
-  { label: 'Cities covered', value: '12' },
+const HIGHLIGHTS = [
+  { label: 'Introductory fee per ticket', value: '1.5%' },
+  { label: 'Maximum fee per ticket', value: '₦1,500' },
+  { label: 'Ticket prices supported', value: '₦0 – ₦200k' },
+  { label: 'QR check-in scanner', value: 'Built in' },
 ];
 
 const VALUES = [
   {
     icon: ShieldCheck,
-    title: 'Trust & security',
-    desc: 'Every payment runs through Paystack and every ticket carries a unique QR code, so attendees and organisers can trust what they see.',
+    title: 'Trust & Integrity',
+    desc: 'We build trust through honesty, transparency, and accountability. Every payment runs through Paystack and every ticket carries a unique QR code.',
     color: '#2563eb',
   },
   {
     icon: Zap,
-    title: 'Simplicity first',
-    desc: "Creating an event or buying a ticket shouldn't take a manual. We keep every flow short, clear, and mobile-friendly.",
+    title: 'Simplicity',
+    desc: "We make complex processes feel effortless. Creating an event or buying a ticket shouldn't take a manual.",
     color: '#f59e0b',
   },
   {
     icon: Heart,
-    title: 'Built for Nigeria',
-    desc: 'From Naira pricing to local payment rails, Ticketer is designed around how events actually happen here, not adapted from elsewhere.',
+    title: 'Customer-Centricity',
+    desc: 'We put our users at the heart of every decision, from how a flow is designed to how quickly we respond when you need help.',
     color: '#ef4444',
   },
   {
+    icon: Lightbulb,
+    title: 'Innovation',
+    desc: 'We continuously find better ways to connect people with experiences, like check-in scanning built right into the organiser dashboard.',
+    color: '#8b5cf6',
+  },
+  {
     icon: Users,
-    title: 'Community-driven',
-    desc: 'Organisers of every size, from a campus meetup to a citywide festival, get the same tools to sell tickets and manage attendees.',
+    title: 'Accessibility & Inclusion',
+    desc: 'Great experiences should be easier for everyone to discover and access, whether you run a campus meetup or a citywide festival.',
     color: '#10b981',
+  },
+  {
+    icon: Scale,
+    title: 'Accountability',
+    desc: 'We take responsibility for our actions, our technology, and the experiences we help create.',
+    color: '#0ea5e9',
   },
 ];
 
@@ -80,10 +96,10 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl mx-auto">
-              Ticketer is a ticketing platform built for the way events
-              actually happen in Nigeria: quick to set up for organisers,
-              simple and secure for attendees, and honest about fees on both
-              sides.
+              Ticketer is an event management and ticketing platform for organisers and
+              attendees. Organisers sell tickets, track attendees and revenue,
+              and verify tickets at the gate. Attendees discover events, pay
+              securely, and keep a record of every ticket they own.
             </p>
           </div>
         </section>
@@ -91,10 +107,10 @@ export default function AboutPage() {
         <section className="border-y border-border bg-card">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-0 sm:divide-x divide-border">
-              {STATS.map((s) => (
+              {HIGHLIGHTS.map((s) => (
                 <div
                   key={s.label}
-                  className="flex flex-col items-center gap-1 text-center"
+                  className="flex flex-col items-center gap-1 text-center px-2"
                 >
                   <span className="text-2xl font-black text-primary tracking-tight">
                     {s.value}
@@ -120,21 +136,32 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col gap-4 text-sm text-secondary leading-relaxed">
               <p>
-                Buying a ticket for a concert, conference, or meetup in
-                Nigeria used to mean bank transfers to strangers, screenshots
-                as "proof of payment," and hoping the event actually happened.
-                Organisers, meanwhile, were stuck juggling spreadsheets and
-                DMs just to know who was coming.
+                Ticketer started with a problem our founder lived through. As
+                Faculty President of Biological Sciences at the University of
+                Nigeria, Nsukka (2023/2024 session), he organised a faculty
+                dinner night and relied on a committee to sell tickets and help
+                run the event.
               </p>
               <p>
-                Ticketer brings both sides onto one platform: attendees get a
-                real ticket with a scannable QR code the moment they pay, and
-                organisers get a dashboard that shows sales, revenue, and
-                check-ins in real time, no spreadsheets required.
+                There was no reliable record of how many tickets were sold, how
+                much money came in, or who was actually coming. The event made
+                less profit than it should have. Many campus and community
+                events in Nigeria still run this way, on committees, manual
+                lists, and trust.
               </p>
               <p>
-                We're still early, and still but we're
-                building for every city where people gather.
+                So he built the fix: one platform that tracks every detail.
+                Organisers get secure payment, a searchable attendee list,
+                financial records, and a built-in QR scanner that stops fake
+                tickets at the gate. Attendees get a real ticket the moment
+                they pay, plus a record of every purchase and what they have
+                spent.
+              </p>
+              <p>
+                We're starting at the University of Nigeria, Nsukka and the
+                events around it, working with partners like AfriLED
+                Foundation, and growing from there to campuses and communities
+                across Nigeria.
               </p>
             </div>
           </div>
@@ -158,9 +185,10 @@ export default function AboutPage() {
                 </div>
                 <h3 className="font-bold text-primary mb-2">For attendees</h3>
                 <p className="text-sm text-secondary leading-relaxed">
-                  Browse events by category or city, pay securely with
-                  Paystack, and get a QR-coded ticket instantly, no printing,
-                  no waiting on an email that never arrives.
+                  Discover and browse events, pay securely with Paystack, and
+                  get a QR-coded ticket instantly. Your bookings, tickets, and
+                  transaction history live in one place, so you always know
+                  what you've bought and what you've spent.
                 </p>
               </div>
               <div className="bg-main-bg border border-border rounded-card p-6">
@@ -173,10 +201,10 @@ export default function AboutPage() {
                 </div>
                 <h3 className="font-bold text-primary mb-2">For organisers</h3>
                 <p className="text-sm text-secondary leading-relaxed">
-                  Create ticket tiers, publish your event, and track sales as
-                  they come in. Scan attendees in at the gate with any phone
-                  camera, then receive your payout automatically after the
-                  event.
+                  Create events with a guided flow, set your own ticket prices,
+                  and follow sales and revenue on one dashboard. Scan
+                  attendees in at the gate, including multi-day events, with no
+                  separate app or device.
                 </p>
               </div>
             </div>
@@ -186,52 +214,100 @@ export default function AboutPage() {
         <section className="max-w-6xl mx-auto px-6 py-16">
           <div className="text-center mb-12">
             <p className="text-xs font-semibold text-accent uppercase tracking-widest mb-2">
-              What we care about
+              Where we're going
             </p>
             <h2 className="text-2xl sm:text-3xl font-black text-primary tracking-tight">
-              The principles behind the product
+              Our mission and vision
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {VALUES.map(({ icon: Icon, title, desc, color }) => (
-              <div
-                key={title}
-                className="flex items-start gap-4 p-5 bg-card border border-border rounded-card hover:border-accent/20 transition-colors duration-150"
-              >
-                <div
-                  className="w-10 h-10 rounded-btn flex items-center justify-center shrink-0"
-                  style={{ background: `${color}18` }}
-                >
-                  <Icon size={18} strokeWidth={1.75} style={{ color }} />
-                </div>
-                <div>
-                  <p className="font-bold text-primary text-sm mb-1">
-                    {title}
-                  </p>
-                  <p className="text-sm text-secondary leading-relaxed">
-                    {desc}
-                  </p>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-card border border-border rounded-card p-6">
+              <div className="w-11 h-11 rounded-card bg-accent-text border border-accent-border flex items-center justify-center mb-4">
+                <Target size={20} className="text-accent" strokeWidth={1.75} />
               </div>
-            ))}
+              <h3 className="font-bold text-primary mb-2">Our mission</h3>
+              <p className="text-sm text-secondary leading-relaxed">
+                To simplify event discovery, ticketing, and event management by
+                providing a seamless, accessible, and reliable platform that
+                empowers event organisers to manage their events effectively,
+                while helping people discover and experience events that matter
+                to them.
+              </p>
+            </div>
+            <div className="bg-card border border-border rounded-card p-6">
+              <div className="w-11 h-11 rounded-card bg-accent-text border border-accent-border flex items-center justify-center mb-4">
+                <Eye size={20} className="text-accent" strokeWidth={1.75} />
+              </div>
+              <h3 className="font-bold text-primary mb-2">Our vision</h3>
+              <p className="text-sm text-secondary leading-relaxed">
+                To become one of Africa's most trusted event technology
+                platforms, transforming how people discover experiences and how
+                organisers create, manage, and deliver successful events.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* <section className="max-w-4xl mx-auto px-6 pb-16">
-          <div className="flex items-center gap-3 p-5 bg-card border border-border rounded-card">
-            <div className="w-10 h-10 rounded-btn bg-accent-text flex items-center justify-center shrink-0">
-              <MapPin size={17} className="text-accent" strokeWidth={1.75} />
+        <section className="bg-card border-y border-border py-16">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="text-center mb-12">
+              <p className="text-xs font-semibold text-accent uppercase tracking-widest mb-2">
+                Core values
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-black text-primary tracking-tight">
+                The principles behind the product
+              </h2>
             </div>
-            <p className="text-sm text-secondary leading-relaxed">
-              <span className="font-semibold text-primary">
-                Headquartered in Lagos, Nigeria.
-              </span>{' '}
-              Ticketer currently supports events across 12 cities, with more
-              being added as organisers bring their events onto the platform.
-            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {VALUES.map(({ icon: Icon, title, desc, color }) => (
+                <div
+                  key={title}
+                  className="flex items-start gap-4 p-5 bg-main-bg border border-border rounded-card hover:border-accent/20 transition-colors duration-150"
+                >
+                  <div
+                    className="w-10 h-10 rounded-btn flex items-center justify-center shrink-0"
+                    style={{ background: `${color}18` }}
+                  >
+                    <Icon size={18} strokeWidth={1.75} style={{ color }} />
+                  </div>
+                  <div>
+                    <p className="font-bold text-primary text-sm mb-1">
+                      {title}
+                    </p>
+                    <p className="text-sm text-secondary leading-relaxed">
+                      {desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </section> */}
+        </section>
+
+        <section className="max-w-4xl mx-auto px-6 py-16">
+          <div className="flex items-start gap-4 p-5 bg-card border border-border rounded-card">
+            <div className="w-10 h-10 rounded-btn bg-accent-text flex items-center justify-center shrink-0">
+              <BadgeCheck size={18} className="text-accent" strokeWidth={1.75} />
+            </div>
+            <div>
+              <p className="font-bold text-primary text-sm mb-1">
+                A registered business
+              </p>
+              <p className="text-sm text-secondary leading-relaxed">
+                Ticketer is operated by{' '}
+                <span className="font-semibold text-primary">
+                  Ticketer Wave
+                </span>
+                , a business registered with the Corporate Affairs Commission
+                (CAC) of Nigeria under the Companies and Allied Matters Act
+                2020. Business Name Registration No. 10016978, registered on
+                18 November 2026.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <section className="bg-accent mx-6 lg:mx-auto lg:max-w-6xl rounded-card mb-16 px-6 py-12 relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
