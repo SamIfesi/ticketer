@@ -111,12 +111,21 @@ export function useAuth() {
   }
 
   const register = useCallback(
-    async ({ name, email, password }) => {
+    async ({ name, email, password, termsAccepted }) => {
       if (isRateLimited) return;
+      if (!termsAccepted) {
+        toastError('Please agree to the Terms and Privacy Policy to continue.');
+        return;
+      }
       setLoading(true);
       resetErrors();
       try {
-        const data = await AuthService.register({ name, email, password });
+        const data = await AuthService.register({
+          name,
+          email,
+          password,
+          termsAccepted,
+        });
         setAuth({
           user: data.user,
           token: data.token,
@@ -296,16 +305,37 @@ export function useAuth() {
   );
 
   const googleLogin = useCallback(
-    async (idToken) => {
+    async (idToken, { mode = 'login', termsAccepted = false } = {}) => {
+      // Signing up with Google requires the terms checkbox
+      if (mode === 'register' && !termsAccepted) {
+        toastError('Please agree to the Terms and Privacy Policy to continue.');
+        return;
+      }
       setLoading(true);
       resetErrors();
       try {
-        const data = await AuthService.googleAuth(idToken);
+        const data = await AuthService.googleAuth(idToken, {
+          mode,
+          termsAccepted,
+        });
         setAuth({ user: data.user, token: data.token, isVerified: true });
         toastSuccess('Welcome! Signed in with Google.');
         navigate(getDefaultPath(data.user.role));
       } catch (error) {
-        toastError(extractError(error));
+        // Login page + Google account with no Ticketer account yet:
+        // send them to register (where the terms checkbox lives)
+        if (
+          mode === 'login' &&
+          (error?.response?.status === 404 ||
+            error?.response?.data?.code === 'ACCOUNT_NOT_FOUND')
+        ) {
+          toastError(
+            'No account found for this Google account. Please sign up first.'
+          );
+          navigate('/register');
+        } else {
+          toastError(extractError(error));
+        }
       } finally {
         setLoading(false);
       }
