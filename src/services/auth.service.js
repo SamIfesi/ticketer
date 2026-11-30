@@ -5,11 +5,12 @@
 import api from './api';
 
 const AuthService = {
-  async register({ name, email, password }) {
+  async register({ name, email, password, termsAccepted }) {
     const response = await api.post('/auth/register', {
       name,
       email,
       password,
+      terms_accepted: termsAccepted,
     });
     return response.data.data; // returns {user, token, message}
   },
@@ -62,9 +63,13 @@ const AuthService = {
     return response.data; // returns {success, message}
   },
 
-  async googleAuth(idToken) {
+  // mode: 'login'    -> must only sign in an EXISTING account (never create one)
+  //       'register' -> may create an account, but only with terms_accepted
+  async googleAuth(idToken, { mode = 'login', termsAccepted = false } = {}) {
     const response = await api.post('/auth/callback/google', {
       id_token: idToken,
+      mode,
+      terms_accepted: termsAccepted,
     });
     return response.data.data; // returns {user, token, email_verified:true}
   },
