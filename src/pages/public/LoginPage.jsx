@@ -131,7 +131,7 @@ export default function LoginPage() {
           <GoogleSignInButton
             label="Sign in with Google"
             loading={loading}
-            onSuccess={(idToken) => googleLogin(idToken)}
+            onSuccess={(idToken) => googleLogin(idToken, { mode: 'login' })}
             onError={() => {}}
           />
         </div>
