@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /organizer/
+Disallow: /dashboard
+Disallow: /my-bookings
+Disallow: /my-tickets
+Disallow: /my-transactions
+Disallow: /bookings/
+Disallow: /ticket/
+Disallow: /ptofile
+Disallow: /notifications
+Disallow: /payment/
+Disallow: /become-organizer
 
-Sitemap: https://app.ticketer.com.ng/sitemap.xml
+Sitemap: 
+https://ticketer.com.ng/sitemap.xml
