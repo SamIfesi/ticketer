@@ -13,7 +13,7 @@ import Footer from '../../components/layout/Footer';
 import { useState } from 'react';
 
 const LAST_UPDATED = 'September 2, 2026';
-const SUPPORT_EMAIL = 'support@ticketer.website';
+const SUPPORT_EMAIL = 'support@ticketer.com.ng';
 
 function Section({ id, title, children }) {
   return (

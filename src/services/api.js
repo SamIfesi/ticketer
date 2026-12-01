@@ -27,7 +27,7 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     // REMOVED: no more Authorization header attach. The auth cookie
-    // (Domain=.ticketer.website, HttpOnly) is sent automatically by
+    // (Domain=.ticketer.com.ng, HttpOnly) is sent automatically by
     // the browser on every request via withCredentials. Attaching a
     // stale token from localStorage here was overriding the cookie
     // and causing cross-subdomain session bugs.

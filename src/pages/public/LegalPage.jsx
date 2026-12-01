@@ -110,10 +110,10 @@ export default function LegalPage() {
         <p className="text-center text-xs text-muted mt-10">
           Questions about any of these documents? Reach us at{' '}
           <a
-            href="mailto:support@ticketer.website"
+            href="mailto:support@ticketer.com.ng"
             className="text-accent font-medium hover:text-accent-hover transition-colors"
           >
-            support@ticketer.website
+            support@ticketer.com.ng
           </a>
         </p>
       </main>
