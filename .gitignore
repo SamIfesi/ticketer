@@ -29,3 +29,6 @@ public/celeb.svg
 Ticketer-key.pem
 public/assets/illustrations/unnamed.png
 new/*
+
+functions/_middleware.js
+public/sitemap.xml
