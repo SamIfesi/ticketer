@@ -15,11 +15,10 @@ export default {
   async fetch(request, env ) {
     const url = new URL(request.url);
     const userAgent = request.headers.get('user-agent') || '';
-    const backendUrl = env.BACKEND_URL || 'https://api.ticketer.website';
+    const backendUrl = env.BACKEND_URL || 'https://api-aws.ticketer.com.ng';
 
     // 1. PROXY: Fetch sitemap from backend without changing the browser URL
     if (url.pathname === '/sitemap.xml') {
-      // Change to `${backendUrl}/api/sitemap.xml` if your backend route includes /api
       return fetch(`${backendUrl}/api/sitemap.xml`);
     }
 
