@@ -8,6 +8,7 @@ import Spinner from './components/loaders/Spinner';
 import TopBarLoader from './components/loaders/TopBarLoader';
 import CenterLoader from './components/loaders/CenterLoader';
 import ToastContainer from './components/ui/ToastContainer';
+import Canonical from './components/seo/Canonical';
 import AppRoutes from './Routes';
 
 function NavigationLoader() {
@@ -95,6 +96,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <Canonical />
       <NavigationLoader />
       <TopBarLoader />
       <CenterLoader />
