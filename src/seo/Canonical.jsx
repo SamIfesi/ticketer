@@ -1,7 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 
-// Must match SITE_URL on the backend and the Search Console property.
 const SITE_URL = 'https://ticketer.com.ng';
 
 const PUBLIC_PATHS = new Set([
