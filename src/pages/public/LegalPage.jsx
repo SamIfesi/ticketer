@@ -1,9 +1,3 @@
-// src/pages/public/LegalPage.jsx
-//
-// Legal hub — central landing page linking out to all of Ticketer's legal
-// documents. Mirrors the "Welcome Page" pattern used by docs.tix.africa,
-// restyled with Ticketer's own design tokens.
-//
 // Route: /legal  (add alongside /terms and /privacy in Routes.jsx, outside
 // ProtectedRoute/GuestOnly — same treatment as those two pages)
 
