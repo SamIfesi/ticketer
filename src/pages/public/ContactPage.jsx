@@ -17,8 +17,13 @@ import Sidebar from '../../components/layout/Sidebar';
 import Footer from '../../components/layout/Footer';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
+import HelpResourcesCard from '../../components/ui/HelpResourcesCard';
 import { useUiStore } from '../../store/uiStore';
-import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from '../../components/ui/SocialIcons';
+import {
+  InstagramIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+} from '../../components/ui/SocialIcons';
 
 const CONTACT = {
   supportEmail: 'support@ticketer.com.ng',
@@ -45,12 +50,14 @@ const CONTACT = {
   ],
 };
 
+const WHATSAPP_HREF = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`;
+
 // Social links + WhatsApp chat, shown as icon-only buttons.
 const SOCIALS = [
   ...CONTACT.socials,
   {
     label: 'Chat on WhatsApp',
-    href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`,
+    href: WHATSAPP_HREF,
     icon: WhatsAppIcon,
   },
 ];
@@ -141,76 +148,100 @@ export default function ContactPage() {
 
         <section className="max-w-5xl mx-auto px-6 pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-            {/* ── Form ── */}
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="lg:col-span-3 bg-card border border-border rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
-            >
-              <div>
-                <h2 className="text-xl font-black text-primary tracking-tight">
-                  Send us a message
-                </h2>
-                <p className="text-sm text-secondary mt-1">
-                  {CONTACT.responseTime}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <Input
-                  label="Full name"
-                  id="contact-name"
-                  type="text"
-                  placeholder="John Doe"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  error={errors.name}
-                  icon={<User size={17} />}
-                />
-                <Input
-                  label="Email"
-                  id="contact-email"
-                  type="email"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  error={errors.email}
-                  icon={<Mail size={17} />}
-                />
-              </div>
-
-              <Input
-                label="Subject (optional)"
-                id="contact-subject"
-                type="text"
-                placeholder="How can we help?"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                icon={<MessageSquare size={17} />}
-              />
-
-              <Input
-                label="Message"
-                id="contact-message"
-                as="textarea"
-                rows={6}
-                placeholder="Tell us a bit more..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                error={errors.message}
-              />
-
-              <Button
-                type="submit"
-                size="lg"
-                iconRight={<Send size={16} />}
-                className="w-full"
+            <div className="lg:col-span-3 flex flex-col gap-6">
+              {/* ── Form ── */}
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="lg:col-span-3 bg-card border border-border rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
               >
-                Send message
-              </Button>
-            </form>
+                <div>
+                  <h2 className="text-xl font-black text-primary tracking-tight">
+                    Send us a message
+                  </h2>
+                  <p className="text-sm text-secondary mt-1">
+                    {CONTACT.responseTime}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <Input
+                    label="Full name"
+                    id="contact-name"
+                    type="text"
+                    placeholder="John Doe"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    error={errors.name}
+                    icon={<User size={17} />}
+                  />
+                  <Input
+                    label="Email"
+                    id="contact-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    error={errors.email}
+                    icon={<Mail size={17} />}
+                  />
+                </div>
+
+                <Input
+                  label="Subject (optional)"
+                  id="contact-subject"
+                  type="text"
+                  placeholder="How can we help?"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  icon={<MessageSquare size={17} />}
+                />
+
+                <Input
+                  label="Message"
+                  id="contact-message"
+                  as="textarea"
+                  rows={6}
+                  placeholder="Tell us a bit more..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  error={errors.message}
+                />
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  iconRight={<Send size={16} />}
+                  className="w-full"
+                >
+                  Send message
+                </Button>
+              </form>
+
+              <div className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-3 items-center justify-center text-center">
+                <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent-text text-accent shrink-0">
+                  <CircleHelp size={20} />
+                </span>
+                <div>
+                  <h3 className="text-base font-black text-primary tracking-tight">
+                    Want to know how Ticketer works or have any questions?
+                  </h3>
+                  <p className="text-sm text-secondary mt-1">
+                    Learn how buying and selling tickets works, and find answers
+                    to common questions.
+                  </p>
+                </div>
+                <Link
+                  to="/how-it-works"
+                  className="inline-flex w-full items-center justify-center gap-2 px-5 h-12 rounded-card bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors duration-180"
+                >
+                  See how it works
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
 
             {/* ── Details ── */}
             <aside className="lg:col-span-2 flex flex-col gap-6">
@@ -261,32 +292,12 @@ export default function ContactPage() {
                   ))}
                 </div>
               </div>
-            </aside>
-          </div>
 
-          {/* ── How it works / FAQ ── */}
-          <div className="mt-8 bg-card border border-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
-            <div className="flex items-start gap-4">
-              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-accent-text text-accent shrink-0">
-                <CircleHelp size={22} />
-              </span>
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-primary tracking-tight">
-                  Want to know how Ticketer works or have any questions?
-                </h3>
-                <p className="text-sm text-secondary mt-1">
-                  Learn how buying and selling tickets works, and find answers
-                  to common questions.
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/how-it-works"
-              className="inline-flex items-center justify-center gap-2 px-5 h-12 rounded-card bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors duration-180 shrink-0"
-            >
-              See how it works
-              <ArrowRight size={16} />
-            </Link>
+              <HelpResourcesCard
+                supportHref={WHATSAPP_HREF}
+                className="flex-1"
+              />
+            </aside>
           </div>
         </section>
       </main>
