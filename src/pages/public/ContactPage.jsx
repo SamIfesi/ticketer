@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Mail,
   Phone,
@@ -8,6 +9,8 @@ import {
   User,
   Send,
   Sparkles,
+  CircleHelp,
+  ArrowRight,
 } from 'lucide-react';
 import Navbar from '../../components/layout/Navbar';
 import Sidebar from '../../components/layout/Sidebar';
@@ -259,6 +262,31 @@ export default function ContactPage() {
                 </div>
               </div>
             </aside>
+          </div>
+
+          {/* ── How it works / FAQ ── */}
+          <div className="mt-8 bg-card border border-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-accent-text text-accent shrink-0">
+                <CircleHelp size={22} />
+              </span>
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-primary tracking-tight">
+                  Want to know how Ticketer works or have any questions?
+                </h3>
+                <p className="text-sm text-secondary mt-1">
+                  Learn how buying and selling tickets works, and find answers
+                  to common questions.
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/how-it-works"
+              className="inline-flex items-center justify-center gap-2 px-5 h-12 rounded-card bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors duration-180 shrink-0"
+            >
+              See how it works
+              <ArrowRight size={16} />
+            </Link>
           </div>
         </section>
       </main>
