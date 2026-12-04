@@ -229,6 +229,7 @@ import {
   BarChart3,
   Handshake,
   Lock,
+  Wallet,
 } from 'lucide-react';
 
 /**
@@ -539,5 +540,26 @@ export const OPTIONS = [
     description:
       'Immediately visible to attendees and open for ticket purchases.',
     icon: Rocket,
+  },
+];
+
+export const HELP_RESOURCES = [
+  {
+    icon: Ticket,
+    title: 'Buying tickets',
+    description: 'Everything about booking events',
+    to: '/how-it-works',
+  },
+  {
+    icon: Wallet,
+    title: 'Payments & refunds',
+    description: 'Get help with transactions',
+    to: '/refund-policy',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Organizer assistance',
+    description: 'Help managing your events',
+    to: '/how-it-works',
   },
 ];
