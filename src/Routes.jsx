@@ -26,6 +26,7 @@ const OnboardingPage = lazy(() => import('./pages/public/OnboardingPage.jsx'));
 // public
 const HomePage = lazy(() => import('./pages/public/HomePage'));
 const AboutPage = lazy(() => import('./pages/public/AboutPage'));
+const ContactPage = lazy(() => import('./pages/public/ContactPage'));
 const HowItWorksPage = lazy(() => import('./pages/public/HowItWorksPage'));
 const EventsPage = lazy(() => import('./pages/public/EventsPage'));
 const EventDetailPage = lazy(() => import('./pages/public/EventDetailPage'));
@@ -137,6 +138,7 @@ export default function AppRoutes() {
         {/* Public */}
         <Route path="/home" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/events/:id" element={<EventDetailPage />} />
