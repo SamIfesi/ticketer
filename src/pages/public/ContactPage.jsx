@@ -15,6 +15,7 @@ import Footer from '../../components/layout/Footer';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 import { useUiStore } from '../../store/uiStore';
+import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from '../../components/ui/SocialIcons';
 
 const CONTACT = {
   supportEmail: 'support@ticketer.com.ng',
@@ -22,13 +23,34 @@ const CONTACT = {
   // address: 'Nsukka, Enugu State, Nigeria',
   hours: 'Mon – Fri, 9:00am – 5:00pm (WAT)',
   responseTime: 'We usually reply within 24 hours.',
+  // WhatsApp number in international format: no "+", no spaces, no leading 0.
+  // (08076260047 -> 2348076260047). Only the icon is shown, never the number.
+  whatsapp: '2348076260047',
+  whatsappMessage: 'Hello Ticketer, I need some help.',
   socials: [
     // { label: 'X (Twitter)', href: 'https://x.com/ticketer' },
-    { label: 'Instagram', href: 'https://instagram.com/ticketer' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/company/ticketer' },
+    {
+      label: 'Instagram',
+      href: 'https://instagram.com/ticketer',
+      icon: InstagramIcon,
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/ticketerwave',
+      icon: LinkedInIcon,
+    },
   ],
 };
-// ──────────────────────────────────────────────────────────────────────────────
+
+// Social links + WhatsApp chat, shown as icon-only buttons.
+const SOCIALS = [
+  ...CONTACT.socials,
+  {
+    label: 'Chat on WhatsApp',
+    href: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`,
+    icon: WhatsAppIcon,
+  },
+];
 
 const DETAILS = [
   {
@@ -218,18 +240,20 @@ export default function ContactPage() {
 
               <div className="bg-card border border-border rounded-2xl p-6">
                 <p className="text-xs font-semibold text-muted uppercase tracking-widest mb-4">
-                  Follow us
+                  Connect with us
                 </p>
-                <div className="flex flex-wrap items-center gap-2">
-                  {CONTACT.socials.map(({ label, href }) => (
+                <div className="flex flex-wrap items-center gap-3">
+                  {SOCIALS.map(({ label, href, icon: Icon }) => (
                     <a
                       key={label}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-full border border-border text-xs font-semibold text-secondary hover:text-accent hover:border-accent transition-colors duration-180"
+                      aria-label={label}
+                      title={label}
+                      className="flex items-center justify-center w-10 h-10 rounded-xl border border-border text-secondary hover:text-accent hover:border-accent transition-colors duration-180"
                     >
-                      {label}
+                      <Icon className="w-5 h-5" />
                     </a>
                   ))}
                 </div>
