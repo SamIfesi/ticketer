@@ -179,7 +179,7 @@ export default function AdminUserDetailPage() {
   const roleColor = ROLE_COLORS[user?.role] ?? '#94a3b8';
   const role = user?.role ?? null;
   const isOrganizer =
-      role === ROLES.ORGANIZER || role === ROLES.ADMIN || role === ROLES.DEV;
+    role === ROLES.ORGANIZER || role === ROLES.ADMIN || role === ROLES.DEV;
 
   return (
     <div className="flex flex-col min-h-screen bg-main-bg">
@@ -317,8 +317,10 @@ export default function AdminUserDetailPage() {
                   value={user.booking_summary?.paid_bookings ?? 0}
                 />
                 <StatBlock
-                  label="Total Spent"
-                  value={formatCurrency(user.booking_summary?.total_spent ?? 0)}
+                  label="Total Initiated"
+                  value={formatCurrency(
+                    user.booking_summary?.total_initiated ?? 0
+                  )}
                 />
                 <StatBlock
                   label="Tickets Bought"
@@ -329,8 +331,8 @@ export default function AdminUserDetailPage() {
                   value={user.attendance_summary?.tickets_scanned ?? 0}
                 />
                 <StatBlock
-                  label="Events Attended"
-                  value={user.attendance_summary?.events_attended ?? 0}
+                  label="Total Paid"
+                  value={formatCurrency(user.booking_summary?.total_paid ?? 0)}
                 />
               </div>
             </div>
