@@ -31,6 +31,36 @@ function StatBlock({ label, value }) {
   );
 }
 
+function OrganizedEventRow({ event }) {
+  return (
+    <Link
+      to={`/organizer/events/${event.slug}`}
+      className="flex items-center justify-between gap-3 bg-main-bg border border-border hover:border-accent rounded-card p-3 sm:p-4 transition-colors"
+    >
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-bold text-primary truncate">{event.title}</p>
+        <p className="text-[11px] text-muted mt-0.5 flex items-center gap-1 min-w-0">
+          <Calendar size={11} className="shrink-0" />
+          <span className="truncate">{formatShortDate(event.start_date)}</span>
+        </p>
+        {event.location && (
+          <p className="text-[11px] text-muted mt-0.5 flex items-center gap-1 min-w-0">
+            <MapPin size={11} className="shrink-0" />
+            <span className="truncate">{event.location}</span>
+          </p>
+        )}
+        <p className="text-[11px] font-semibold text-secondary mt-1.5">
+          {event.tickets_sold}/{event.total_tickets} tickets sold
+        </p>
+      </div>
+      <div className="flex items-center gap-2 shrink-0">
+        <Badge status={event.status} className="whitespace-nowrap" />
+        <ChevronDown size={14} className="-rotate-90 text-muted" />
+      </div>
+    </Link>
+  );
+}
+
 function EventAttendanceCard({ event }) {
   const [open, setOpen] = useState(false);
   const isMultiDay = event.checkin_mode === 'multi_day';
@@ -147,6 +177,9 @@ export default function AdminUserDetailPage() {
   const user = selectedUser;
   const isActive = user?.is_active !== 0;
   const roleColor = ROLE_COLORS[user?.role] ?? '#94a3b8';
+  const role = user?.role ?? null;
+  const isOrganizer =
+      role === ROLES.ORGANIZER || role === ROLES.ADMIN || role === ROLES.DEV;
 
   return (
     <div className="flex flex-col min-h-screen bg-main-bg">
@@ -326,7 +359,7 @@ export default function AdminUserDetailPage() {
             </div>
 
             {/* Organizer summary */}
-            {user.role === ROLES.ORGANIZER && user.organizer_summary && (
+            {isOrganizer && user.organizer_summary && (
               <div className="bg-card border border-border rounded-card p-5">
                 <h2 className="text-sm font-bold text-primary mb-4">
                   Organizer Activity
@@ -345,13 +378,30 @@ export default function AdminUserDetailPage() {
                     value={user.organizer_summary.total_tickets_sold ?? 0}
                   />
                 </div>
+
+                <div className="mt-5 pt-5 border-t border-border">
+                  <h3 className="text-xs font-bold text-primary mb-3">
+                    Organized Events
+                  </h3>
+                  {(user.organized_events ?? []).length === 0 ? (
+                    <p className="text-xs text-muted py-4 text-center">
+                      No events created yet.
+                    </p>
+                  ) : (
+                    <div className="flex flex-col gap-2">
+                      {user.organized_events.map((ev) => (
+                        <OrganizedEventRow key={ev.id} event={ev} />
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
         )}
       </main>
       <Footer variant="minimal" />
-      
+
       <ConfirmModal
         isOpen={confirmStatus}
         onClose={() => setConfirmStatus(false)}
