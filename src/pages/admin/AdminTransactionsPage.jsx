@@ -21,6 +21,7 @@ import RevenueChart from '../../components/dashboard/RevenueChart';
 
 const TYPE_LABELS = {
   payment_initiated: 'Initiated',
+  free_ticket:       'Free',
   payment_confirmed: 'Confirmed',
   payment_failed:    'Failed',
   refund_processed:  'Refunded',
@@ -36,20 +37,26 @@ const TYPE_VARIANTS = {
   payout_sent:       'info',
   force_payment:     'info',
   payment_initiated: 'warning',
+  free_ticket:       'success',
 };
 
 const TYPE_FILTERS = [
   { value: '',                  label: 'All' },
   { value: 'payment_confirmed', label: 'Confirmed' },
+  { value: 'free_ticket',       label: 'Free' },
   { value: 'payment_failed',    label: 'Failed' },
   { value: 'refund_processed',  label: 'Refunded' },
   { value: 'payout_sent',       label: 'Payout Sent' },
 ];
 
 function TypeBadge({ type }) {
-  const label   = TYPE_LABELS[type]   ?? type;
+  const label = TYPE_LABELS[type] ?? type;
   const variant = TYPE_VARIANTS[type] ?? 'neutral';
-  return <Badge variant={variant} size="sm">{label}</Badge>;
+  return (
+    <Badge variant={variant} size="sm">
+      {label}
+    </Badge>
+  );
 }
 
 function SkeletonRow() {
@@ -65,7 +72,15 @@ function SkeletonRow() {
 }
 
 // ── Summary Tab ───────────────────────────────────────────────
-function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, setToDate, fetchSummary }) {
+function SummaryTab({
+  summary,
+  summaryLoading,
+  fromDate,
+  toDate,
+  setFromDate,
+  setToDate,
+  fetchSummary,
+}) {
   useEffect(() => {
     fetchSummary();
   }, [fromDate, toDate]);
@@ -80,7 +95,9 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
       {/* Date range */}
       <div className="flex items-center gap-3 flex-wrap">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-muted uppercase tracking-wider">From</label>
+          <label className="text-xs font-semibold text-muted uppercase tracking-wider">
+            From
+          </label>
           <input
             type="date"
             value={fromDate}
@@ -89,7 +106,9 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-muted uppercase tracking-wider">To</label>
+          <label className="text-xs font-semibold text-muted uppercase tracking-wider">
+            To
+          </label>
           <input
             type="date"
             value={toDate}
@@ -101,7 +120,10 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
           <div className="flex flex-col gap-1">
             <label className="text-xs opacity-0">clear</label>
             <button
-              onClick={() => { setFromDate(''); setToDate(''); }}
+              onClick={() => {
+                setFromDate('');
+                setToDate('');
+              }}
               className="h-10 px-3 rounded-btn text-xs font-semibold text-error border border-error/20 hover:bg-error/10 transition-colors flex items-center gap-1.5"
             >
               <X size={12} /> Clear dates
@@ -115,7 +137,9 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
         <StatCard
           icon={TrendingUp}
           label="Gross Revenue"
-          value={summary ? formatCurrency(summary.totals?.gross_revenue ?? 0) : '—'}
+          value={
+            summary ? formatCurrency(summary.totals?.gross_revenue ?? 0) : '—'
+          }
           sub="total ticket sales"
           accent="#2563eb"
           loading={summaryLoading}
@@ -123,7 +147,11 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
         <StatCard
           icon={BarChart3}
           label="Platform Earnings"
-          value={summary ? formatCurrency(summary.totals?.platform_earnings ?? 0) : '—'}
+          value={
+            summary
+              ? formatCurrency(summary.totals?.platform_earnings ?? 0)
+              : '—'
+          }
           sub="platform cut"
           accent="#10b981"
           loading={summaryLoading}
@@ -131,7 +159,11 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
         <StatCard
           icon={Wallet}
           label="Organizer Revenue"
-          value={summary ? formatCurrency(summary.totals?.organizer_revenue ?? 0) : '—'}
+          value={
+            summary
+              ? formatCurrency(summary.totals?.organizer_revenue ?? 0)
+              : '—'
+          }
           sub="paid to organizers"
           accent="#8b5cf6"
           loading={summaryLoading}
@@ -139,7 +171,9 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
         <StatCard
           icon={ArrowDownLeft}
           label="Total Refunded"
-          value={summary ? formatCurrency(summary.totals?.total_refunded ?? 0) : '—'}
+          value={
+            summary ? formatCurrency(summary.totals?.total_refunded ?? 0) : '—'
+          }
           sub="returned to attendees"
           accent="#ef4444"
           loading={summaryLoading}
@@ -147,7 +181,9 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
         <StatCard
           icon={Banknote}
           label="Payouts Sent"
-          value={summary ? formatCurrency(summary.totals?.total_paid_out ?? 0) : '—'}
+          value={
+            summary ? formatCurrency(summary.totals?.total_paid_out ?? 0) : '—'
+          }
           sub="transferred to banks"
           accent="#f59e0b"
           loading={summaryLoading}
@@ -155,7 +191,11 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
         <StatCard
           icon={TrendingUp}
           label="Successful Payments"
-          value={summary ? (summary.totals?.successful_payments ?? 0).toLocaleString() : '—'}
+          value={
+            summary
+              ? (summary.totals?.successful_payments ?? 0).toLocaleString()
+              : '—'
+          }
           sub={`${summary?.totals?.failed_payments ?? 0} failed`}
           accent="#06b6d4"
           loading={summaryLoading}
@@ -166,7 +206,11 @@ function SummaryTab({ summary, summaryLoading, fromDate, toDate, setFromDate, se
       <RevenueChart
         data={chartData}
         title="Daily Revenue"
-        subtitle={fromDate && toDate ? `${formatShortDate(fromDate)} – ${formatShortDate(toDate)}` : 'Current month'}
+        subtitle={
+          fromDate && toDate
+            ? `${formatShortDate(fromDate)} – ${formatShortDate(toDate)}`
+            : 'Current month'
+        }
         valuePrefix="₦"
         loading={summaryLoading}
       />
@@ -179,11 +223,16 @@ function AllTransactionsTab({
   transactions,
   transactionsLoading,
   transactionsPagination,
-  fromDate, toDate, typeFilter,
-  setFromDate, setToDate, setTypeFilter, setPage, page,
+  fromDate,
+  toDate,
+  typeFilter,
+  setFromDate,
+  setToDate,
+  setTypeFilter,
+  setPage,
+  page,
   fetchAdminTransactions,
 }) {
-
   useEffect(() => {
     fetchAdminTransactions();
   }, [page, fromDate, toDate, typeFilter]);
@@ -197,7 +246,9 @@ function AllTransactionsTab({
         {/* Date range */}
         <div className="flex items-end gap-2">
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-muted uppercase tracking-wider">From</label>
+            <label className="text-xs font-semibold text-muted uppercase tracking-wider">
+              From
+            </label>
             <input
               type="date"
               value={fromDate}
@@ -206,7 +257,9 @@ function AllTransactionsTab({
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-muted uppercase tracking-wider">To</label>
+            <label className="text-xs font-semibold text-muted uppercase tracking-wider">
+              To
+            </label>
             <input
               type="date"
               value={toDate}
@@ -233,7 +286,11 @@ function AllTransactionsTab({
           ))}
           {hasFilters && (
             <button
-              onClick={() => { setFromDate(''); setToDate(''); setTypeFilter(''); }}
+              onClick={() => {
+                setFromDate('');
+                setToDate('');
+                setTypeFilter('');
+              }}
               className="h-10 px-3 rounded-btn text-xs font-semibold text-error border border-error/20 hover:bg-error/10 transition-colors flex items-center gap-1.5"
             >
               <X size={12} /> Clear
@@ -248,8 +305,19 @@ function AllTransactionsTab({
           <table className="w-full min-w-max">
             <thead>
               <tr className="bg-main-bg">
-                {['Date', 'Event', 'Attendee', 'Organizer', 'Amount', 'Platform Fee', 'Type'].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider">
+                {[
+                  'Date',
+                  'Event',
+                  'Attendee',
+                  'Organizer',
+                  'Amount',
+                  'Platform Fee',
+                  'Type',
+                ].map((h) => (
+                  <th
+                    key={h}
+                    className="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider"
+                  >
                     {h}
                   </th>
                 ))}
@@ -260,10 +328,17 @@ function AllTransactionsTab({
                 Array.from({ length: 8 }).map((_, i) => <SkeletonRow key={i} />)
               ) : transactions.length > 0 ? (
                 transactions.map((t) => (
-                  <tr key={t.id} className="border-t border-border hover:bg-main-bg transition-colors duration-150">
+                  <tr
+                    key={t.id}
+                    className="border-t border-border hover:bg-main-bg transition-colors duration-150"
+                  >
                     <td className="px-4 py-3.5">
-                      <p className="text-xs font-semibold text-primary">{formatShortDate(t.created_at)}</p>
-                      <p className="text-[11px] text-muted">{formatTime(t.created_at)}</p>
+                      <p className="text-xs font-semibold text-primary">
+                        {formatShortDate(t.created_at)}
+                      </p>
+                      <p className="text-[11px] text-muted">
+                        {formatTime(t.created_at)}
+                      </p>
                     </td>
                     <td className="px-4 py-3.5">
                       <p className="text-sm font-semibold text-primary truncate max-w-35">
@@ -274,7 +349,9 @@ function AllTransactionsTab({
                       <p className="text-xs font-semibold text-primary truncate max-w-27.5">
                         {t.attendee_name ?? '—'}
                       </p>
-                      <p className="text-[11px] text-muted truncate max-w-27.5">{t.attendee_email}</p>
+                      <p className="text-[11px] text-muted truncate max-w-27.5">
+                        {t.attendee_email}
+                      </p>
                     </td>
                     <td className="px-4 py-3.5">
                       <p className="text-xs font-semibold text-primary truncate max-w-27.5">
@@ -282,13 +359,18 @@ function AllTransactionsTab({
                       </p>
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className={`text-sm font-bold ${t.amount < 0 ? 'text-error' : 'text-primary'}`}>
-                        {t.amount < 0 ? '-' : ''}{formatCurrency(Math.abs(t.amount))}
+                      <span
+                        className={`text-sm font-bold ${t.amount < 0 ? 'text-error' : 'text-primary'}`}
+                      >
+                        {t.amount < 0 ? '-' : ''}
+                        {formatCurrency(Math.abs(t.amount))}
                       </span>
                     </td>
                     <td className="px-4 py-3.5">
                       <span className="text-xs text-secondary">
-                        {t.platform_fee != null ? formatCurrency(t.platform_fee) : '—'}
+                        {t.platform_fee != null
+                          ? formatCurrency(t.platform_fee)
+                          : '—'}
                       </span>
                     </td>
                     <td className="px-4 py-3.5">
@@ -301,10 +383,18 @@ function AllTransactionsTab({
                   <td colSpan={7} className="px-4 py-16 text-center">
                     <div className="flex flex-col items-center gap-3">
                       <div className="w-12 h-12 rounded-card bg-accent-text border border-accent-border flex items-center justify-center">
-                        <BarChart3 size={20} strokeWidth={1.5} className="text-accent" />
+                        <BarChart3
+                          size={20}
+                          strokeWidth={1.5}
+                          className="text-accent"
+                        />
                       </div>
-                      <p className="text-sm font-semibold text-primary">No transactions found</p>
-                      <p className="text-xs text-muted">Try adjusting your filters.</p>
+                      <p className="text-sm font-semibold text-primary">
+                        No transactions found
+                      </p>
+                      <p className="text-xs text-muted">
+                        Try adjusting your filters.
+                      </p>
                     </div>
                   </td>
                 </tr>
@@ -359,7 +449,9 @@ export default function AdminTransactionsPage() {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-1">
             <ShieldCheck size={14} className="text-accent" />
-            <span className="text-xs font-bold text-accent uppercase tracking-widest">Admin</span>
+            <span className="text-xs font-bold text-accent uppercase tracking-widest">
+              Admin
+            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-primary tracking-tight">
             Transactions
@@ -417,7 +509,7 @@ export default function AdminTransactionsPage() {
         )}
       </main>
 
-      <Footer variant="minimal"/>
+      <Footer variant="minimal" />
     </div>
   );
 }
