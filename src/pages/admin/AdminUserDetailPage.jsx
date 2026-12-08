@@ -313,18 +313,12 @@ export default function AdminUserDetailPage() {
                   value={user.booking_summary?.total_bookings ?? 0}
                 />
                 <StatBlock
-                  label="Paid Bookings"
-                  value={user.booking_summary?.paid_bookings ?? 0}
-                />
-                <StatBlock
-                  label="Total Initiated"
-                  value={formatCurrency(
-                    user.booking_summary?.total_initiated ?? 0
-                  )}
-                />
-                <StatBlock
                   label="Tickets Bought"
                   value={user.attendance_summary?.tickets_bought ?? 0}
+                />
+                <StatBlock
+                  label="Paid Bookings"
+                  value={user.booking_summary?.paid_bookings ?? 0}
                 />
                 <StatBlock
                   label="Tickets Scanned"
@@ -333,6 +327,12 @@ export default function AdminUserDetailPage() {
                 <StatBlock
                   label="Total Paid"
                   value={formatCurrency(user.booking_summary?.total_paid ?? 0)}
+                />
+                <StatBlock
+                  label="Total Initiated"
+                  value={formatCurrency(
+                    user.booking_summary?.total_initiated ?? 0
+                  )}
                 />
               </div>
             </div>
