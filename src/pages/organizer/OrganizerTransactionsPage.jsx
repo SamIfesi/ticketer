@@ -19,6 +19,7 @@ import StatCard from '../../components/dashboard/StatCard';
 
 const TYPE_LABELS = {
   payment_initiated: 'Initiated',
+  free_ticket: 'Free',
   payment_confirmed: 'Confirmed',
   payment_failed: 'Failed',
   refund_processed: 'Refunded',
@@ -34,11 +35,13 @@ const TYPE_VARIANTS = {
   payout_sent: 'info',
   force_payment: 'info',
   payment_initiated: 'warning',
+  free_ticket: 'success',
 };
 
 const TYPE_FILTERS = [
   { value: '', label: 'All' },
   { value: 'payment_confirmed', label: 'Confirmed' },
+  { value: 'free_ticket', label: 'Free' },
   { value: 'refund_processed', label: 'Refunded' },
   { value: 'payout_sent', label: 'Payout' },
 ];
