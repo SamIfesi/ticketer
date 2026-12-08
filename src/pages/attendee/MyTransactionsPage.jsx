@@ -11,6 +11,7 @@ import Pagination from '../../components/ui/Pagination';
 
 const TYPE_LABELS = {
   payment_initiated: 'Initiated',
+  free_ticket:       'Free',
   payment_confirmed: 'Confirmed',
   payment_failed:    'Failed',
   refund_processed:  'Refunded',
@@ -26,24 +27,43 @@ const TYPE_VARIANTS = {
   payout_sent:       'info',
   force_payment:     'info',
   payment_initiated: 'warning',
+  free_ticket:       'success',
 };
 
 function TypeBadge({ type }) {
-  const label   = TYPE_LABELS[type]   ?? type;
+  const label = TYPE_LABELS[type] ?? type;
   const variant = TYPE_VARIANTS[type] ?? 'neutral';
-  return <Badge variant={variant} size="sm">{label}</Badge>;
+  return (
+    <Badge variant={variant} size="sm">
+      {label}
+    </Badge>
+  );
 }
 
 function SkeletonRow() {
   return (
     <tr className="animate-pulse border-t border-border">
-      <td className="px-4 py-3.5"><div className="h-3 bg-border rounded w-24" /></td>
-      <td className="px-4 py-3.5"><div className="h-3 bg-border rounded w-32" /></td>
-      <td className="px-4 py-3.5"><div className="h-3 bg-border rounded w-28" /></td>
-      <td className="px-4 py-3.5"><div className="h-3 bg-border rounded w-20" /></td>
-      <td className="px-4 py-3.5"><div className="h-3 bg-border rounded w-8" /></td>
-      <td className="px-4 py-3.5"><div className="h-3 bg-border rounded w-16" /></td>
-      <td className="px-4 py-3.5"><div className="h-5 bg-border rounded w-20" /></td>
+      <td className="px-4 py-3.5">
+        <div className="h-3 bg-border rounded w-24" />
+      </td>
+      <td className="px-4 py-3.5">
+        <div className="h-3 bg-border rounded w-32" />
+      </td>
+      <td className="px-4 py-3.5">
+        <div className="h-3 bg-border rounded w-28" />
+      </td>
+      <td className="px-4 py-3.5">
+        <div className="h-3 bg-border rounded w-20" />
+      </td>
+      <td className="px-4 py-3.5">
+        <div className="h-3 bg-border rounded w-8" />
+      </td>
+      <td className="px-4 py-3.5">
+        <div className="h-3 bg-border rounded w-16" />
+      </td>
+      <td className="px-4 py-3.5">
+        <div className="h-5 bg-border rounded w-20" />
+      </td>
     </tr>
   );
 }
@@ -232,7 +252,7 @@ export default function MyTransactionsPage() {
         )}
       </main>
 
-      <Footer variant="minimal"/>
+      <Footer variant="minimal" />
     </div>
   );
 }
