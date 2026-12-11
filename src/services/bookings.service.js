@@ -1,12 +1,35 @@
 import api from './api';
 
 const BookingsService = {
-  // create a pending booking and return Paystack details for payment
-  // react then opens paystack popup using the access_code
-  async createBooking({ ticketTypeId, quantity }) {
+  async createGuestBooking({ ticketTypeId, quantity, attendees, buyerName, buyerEmail }) {
+    const response = await api.post('/guest/bookings', {
+      ticket_type_id: ticketTypeId,
+      quantity,
+      attendees,
+      buyer_name: buyerName,
+      buyer_email: buyerEmail,
+    });
+    return response.data.data; // {booking_id, reference, amount, access_code, guest_token} or {free, guest_token}
+  },
+
+  async verifyGuestPayment({ reference, guestToken }) {
+    const response = await api.post('/guest/bookings/verify', {
+      reference,
+      guest_token: guestToken,
+    });
+    return response.data.data;
+  },
+
+  async getGuestTickets(token) {
+    const response = await api.get(`/guest/tickets/${token}`);
+    return response.data.data; // booking + tickets[] (with attendee_name, qr_code_url)
+  },
+
+  async createBooking({ ticketTypeId, quantity, attendees }) {
     const response = await api.post('/bookings', {
       ticket_type_id: ticketTypeId,
       quantity,
+      attendees,
     });
     return response.data.data; // return {booking_id, reference, amount, authorization_url, access_code}
   },
