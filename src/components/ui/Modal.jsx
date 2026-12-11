@@ -88,7 +88,7 @@ export default function Modal({
         aria-hidden="true"
         onClick={preventClose ? undefined : onClose}
         className="
-          fixed inset-0 z-[9990]
+          fixed inset-0 z-9990
           bg-black/50 backdrop-blur-sm
           animate-[fadeIn_180ms_ease_forwards]
         "
@@ -101,7 +101,7 @@ export default function Modal({
         aria-labelledby={title ? 'modal-title' : undefined}
         aria-describedby={description ? 'modal-description' : undefined}
         className="
-          fixed inset-0 z-[9991]
+          fixed inset-0 z-9991
           flex items-center justify-center
           px-4 py-8
           pointer-events-none
@@ -112,7 +112,8 @@ export default function Modal({
           className={`
             pointer-events-auto
             w-full ${maxWidth}
-            bg-card border border-border
+            max-h-full
+          bg-card border border-border
             rounded-card shadow-shadow-lg
             flex flex-col
             animate-[modalIn_220ms_cubic-bezier(0.16,1,0.3,1)_forwards]
@@ -122,7 +123,8 @@ export default function Modal({
           {/* ── Header ─────────────────────────────────────── */}
           {(title || !preventClose) && (
             <div
-              className="
+              className=" 
+              shrink-0
               flex items-start justify-between gap-4
               px-5 pt-5 pb-4
               border-b border-border
@@ -170,7 +172,7 @@ export default function Modal({
 
           {/* ── Body ───────────────────────────────────────── */}
           {children && (
-            <div className="px-5 py-4 text-sm text-secondary leading-relaxed">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 text-sm text-secondary leading-relaxed">
               {children}
             </div>
           )}
@@ -179,6 +181,7 @@ export default function Modal({
           {footer && (
             <div
               className="
+              shrink-0
               flex items-center justify-end gap-3
               px-5 pb-5 pt-4
               border-t border-border
