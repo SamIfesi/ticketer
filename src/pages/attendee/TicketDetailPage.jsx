@@ -227,7 +227,7 @@ export default function TicketDetailPage() {
   const startDate = ticket?.event_start_date ?? event?.start_date;
   const location = ticket?.event_location ?? event?.location;
   const ticketAmount = ticket?.unit_price;
-  const banner = ticket?.banner_image
+  const banner = ticket?.banner_image;
 
   return (
     <div className="flex flex-col min-h-screen bg-main-bg">
@@ -342,13 +342,13 @@ export default function TicketDetailPage() {
                         {formatTime(ticket.checked_in_at)}
                       </p>
                     </>
-                  ) : ticket.holder_name ? (
+                  ) : ticket.attendee_name ? (
                     <>
                       <p className="text-[10px] font-bold text-muted uppercase tracking-widest mb-1">
                         Holder
                       </p>
                       <p className="text-base font-semibold text-primary truncate">
-                        {ticket.holder_name}
+                        {ticket.attendee_name}
                       </p>
                     </>
                   ) : null}
