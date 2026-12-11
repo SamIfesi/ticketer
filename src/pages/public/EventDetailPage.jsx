@@ -28,8 +28,8 @@ import EventsService from '../../services/events.service';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import Sidebar from '../../components/layout/Sidebar';
-import Navbar from '../../components/layout/Navbar';
-import { TicketTypeSelector } from '../../components/events/TicketTypeSelector';
+import Navbar from '../../components/layout/Navbar';import { TicketTypeSelector } from '../../components/events/TicketTypeSelector';
+import CheckoutDetailsModal from '../../components/events/CheckoutDetailsModal';
 import ContactOrganizerCard from '../../components/events/ContactOrganizerCard.jsx';
 import { ROLES, PAYSTACK_PUBLIC_KEY } from '../../config/constants';
 import { Helmet } from 'react-helmet-async';
@@ -169,6 +169,7 @@ export default function EventDetailPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { event, eventLoading, eventError, fetchEvent } = useEvents();
   const { initiateBooking, payLoading } = useBookings();
+  const [checkoutSel, setCheckoutSel] = useState(null); // { ticketType, quantity }
   const [ownEvent, setOwnEvent] = useState(null);
 
   const isEventOwner = user?.id === event?.organizer_id;
@@ -200,20 +201,25 @@ export default function EventDetailPage() {
     event?.ticket_types?.length > 0 &&
     event.ticket_types.every((tt) => tt.quantity - tt.quantity_sold <= 0);
 
-  async function handleSelectTicket({ ticketType, quantity }) {
-    if (!isLoggedIn) {
-      navigate('/login', { state: { from: `/events/${id}` } });
-      return;
-    }
+  function handleSelectTicket({ ticketType, quantity }) {
+    setCheckoutSel({ ticketType, quantity });
+  }
+
+  async function handleCheckoutSubmit({ guest, attendees }) {
+    const { ticketType, quantity } = checkoutSel;
     const data = await initiateBooking({
       ticketTypeId: ticketType.id,
       quantity,
+      attendees,
+      guest,
     });
-    if (!data) return;
+    if (!data) return; // error toast shown, or free ticket → already navigated
+
+    setCheckoutSel(null);
 
     const handler = window.PaystackPop.setup({
       key: PAYSTACK_PUBLIC_KEY,
-      email: user.email,
+      email: guest ? guest.email : user.email,
       amount: data.amount * 100, // convert to kobo
       ref: data.reference,
       access_code: data.access_code,
@@ -222,7 +228,9 @@ export default function EventDetailPage() {
         toastInfo('Payment cancelled');
       },
       callback: (response) => {
-        navigate(`/payment/callback?reference=${response.reference}`);
+        const q = new URLSearchParams({ reference: response.reference });
+        if (guest && data.guest_token) q.set('gt', data.guest_token);
+        navigate(`/payment/callback?${q.toString()}`);
       },
     });
     handler.openIframe();
@@ -619,8 +627,8 @@ export default function EventDetailPage() {
                         Sign in to book
                       </p>
                       <p className="text-xs text-secondary">
-                        Create a free account to purchase tickets and manage
-                        your bookings.
+                        Create an account to manage all your tickets, or just
+                        pick a ticket and check out as a guest.
                       </p>
                       <Link
                         to="/register"
@@ -646,6 +654,17 @@ export default function EventDetailPage() {
           </>
         ) : null}
       </div>
+
+      <CheckoutDetailsModal
+        isOpen={!!checkoutSel}
+        onClose={() => setCheckoutSel(null)}
+        ticketType={checkoutSel?.ticketType}
+        quantity={checkoutSel?.quantity ?? 1}
+        user={isLoggedIn ? user : null}
+        loginState={{ from: `/events/${id}` }}
+        loading={payLoading}
+        onSubmit={handleCheckoutSubmit}
+      />
     </>
   );
 }
