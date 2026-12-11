@@ -31,6 +31,7 @@ import Sidebar from '../../components/layout/Sidebar';
 import Navbar from '../../components/layout/Navbar';import { TicketTypeSelector } from '../../components/events/TicketTypeSelector';
 import CheckoutDetailsModal from '../../components/events/CheckoutDetailsModal';
 import ContactOrganizerCard from '../../components/events/ContactOrganizerCard.jsx';
+import TicketAvailability from '../../components/events/TicketAvailability';
 import { ROLES, PAYSTACK_PUBLIC_KEY } from '../../config/constants';
 import { Helmet } from 'react-helmet-async';
 
@@ -477,31 +478,7 @@ export default function EventDetailPage() {
                       </div>
                     )}
 
-                    {event.total_tickets > 0 && (
-                      <div className="flex items-start gap-3 p-4 bg-card border border-border rounded-card">
-                        <div className="w-9 h-9 rounded-btn bg-accent-text flex items-center justify-center shrink-0">
-                          <Ticket
-                            size={17}
-                            className="text-accent"
-                            strokeWidth={1.75}
-                          />
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-muted uppercase tracking-wide">
-                            Tickets
-                          </p>
-                          <p className="text-sm font-semibold text-primary mt-0.5">
-                            {(
-                              event.total_tickets - (event.tickets_sold ?? 0)
-                            ).toLocaleString()}{' '}
-                            remaining
-                          </p>
-                          <p className="text-xs text-secondary mt-0.5">
-                            of {event.total_tickets.toLocaleString()} total
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                    <TicketAvailability event={event} />
 
                     {event.tickets_sold > 0 && (
                       <div className="flex items-start gap-3 p-4 bg-card border border-border rounded-card">
