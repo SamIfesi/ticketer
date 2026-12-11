@@ -335,13 +335,13 @@ function ExpandedCard({ ticket, gradientIndex, onCollapse }) {
                 {formatTime(ticket.checked_in_at)}
               </p>
             </>
-          ) : ticket?.holder_name ? (
+          ) : ticket?.attendee_name ? (
             <>
               <p className="text-[10px] font-bold text-muted uppercase tracking-widest mb-1">
                 Holder
               </p>
               <p className="text-base font-semibold text-primary leading-snug truncate">
-                {ticket.holder_name}
+                {ticket.attendee_name}
               </p>
             </>
           ) : null}
