@@ -39,41 +39,60 @@ export function useBookings() {
   const [payLoading, setPayLoading] = useState(false);
   const [payError, setPayError] = useState(null);
 
-  // ── Step 1: Initiate booking ──────────────────────────────────
-  // Creates a pending booking on the backend and stores the Paystack
-  // details for the popup. Does NOT open the popup — the component does that.
   const initiateBooking = useCallback(
-    async ({ ticketTypeId, quantity }) => {
+    async ({ ticketTypeId, quantity, attendees = [], guest = null }) => {
       setPayLoading(true);
       setPayError(null);
       setPendingBooking(null);
       try {
-        // step 1 check  for existing pending booking for this ticket type and quantity
-        const resumeRes = await BookingsService.resumeBooking({
-          ticketTypeId,
-          quantity,
-        });
-
-        if (resumeRes.already_paid) {
-          toastSuccess(
-            'Your previous payment was confirmed. Your ticket is ready!'
-          );
-          navigate('/my-tickets');
-          return null;
+        // ── Guest checkout (no account) ──
+        if (guest) {
+          const data = await BookingsService.createGuestBooking({
+            ticketTypeId,
+            quantity,
+            attendees,
+            buyerName: guest.name,
+            buyerEmail: guest.email,
+          });
+          if (data.free) {
+            toastSuccess('Your free ticket has been issued!');
+            navigate(`/guest/tickets/${data.guest_token}`);
+            return null;
+          }
+          setPendingBooking(data);
+          return data;
         }
 
-        if (resumeRes.has_pending) {
-          setPendingBooking(resumeRes);
-          return resumeRes;
+        // ── Logged-in user ──
+        // Only resume an old pending booking when no custom names were typed,
+        // because a resumed booking keeps its original attendee list.
+        const hasCustom = attendees.some((a) => a?.name || a?.email);
+        if (!hasCustom) {
+          const resumeRes = await BookingsService.resumeBooking({
+            ticketTypeId,
+            quantity,
+          });
+
+          if (resumeRes.already_paid) {
+            toastSuccess(
+              'Your previous payment was confirmed. Your ticket is ready!'
+            );
+            navigate('/my-tickets');
+            return null;
+          }
+
+          if (resumeRes.has_pending) {
+            setPendingBooking(resumeRes);
+            return resumeRes;
+          }
         }
 
-        // step 2 No resumable booking - create new one
         const data = await BookingsService.createBooking({
           ticketTypeId,
           quantity,
+          attendees,
         });
 
-        // Free ticket — already issued, skip Paystack popup
         if (data.free) {
           toastSuccess('Your free ticket has been issued!');
           navigate(`/my-tickets`);
