@@ -377,6 +377,12 @@ export default function PaymentCallbackPage() {
 
   const reference =
     searchParams.get('reference') || searchParams.get('trxref') || '';
+  const guestToken = searchParams.get('gt') || '';
+  const ticketsPath = guestToken
+    ? `/guest/tickets/${guestToken}`
+    : verifyData?.booking_number
+      ? `/my-tickets?booking=${verifyData.booking_number}&expand=true`
+      : '/my-tickets';
 
   async function verify() {
     if (!reference) {
@@ -385,7 +391,9 @@ export default function PaymentCallbackPage() {
     }
 
     try {
-      const data = await BookingsService.verifyPayment({ reference });
+      const data = guestToken
+        ? await BookingsService.verifyGuestPayment({ reference, guestToken })
+        : await BookingsService.verifyPayment({ reference });
       setVerifyData(data);
       setStatus(STATUS.SUCCESS);
       toastSuccess('Payment confirmed! Your tickets have been issued.');
@@ -413,11 +421,7 @@ export default function PaymentCallbackPage() {
     if (countdown <= 0) return;
     if (countdown === 1) {
       // Navigate on last tick
-      const t = setTimeout(() => navigate(
-        verifyData?.booking_number
-        ? `/my-tickets?booking=${verifyData.booking_number}&expand=true`
-        : '/my-tickets'
-      ), 1000);
+      const t = setTimeout(() => navigate(ticketsPath), 1000);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => setCountdown((c) => c - 1), 1000);
@@ -434,11 +438,7 @@ export default function PaymentCallbackPage() {
   }
 
   function handleViewTickets() {
-    navigate(
-      verifyData?.booking_number
-        ? `/my-tickets?booking=${verifyData.booking_number}&expand=true`
-        : '/my-tickets'
-    );
+    navigate(ticketsPath);
   }
 
   return (
