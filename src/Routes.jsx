@@ -9,7 +9,9 @@ import RoleRoute from './components/auth/RoleRoute';
 
 // Terms of Service and Privacy Policy
 const TermsPage = lazy(() => import('./pages/public/TermsPage'));
-const PrivacyPolicyPage = lazy(() => import('./pages/public/PrivacyPolicyPage'));
+const PrivacyPolicyPage = lazy(
+  () => import('./pages/public/PrivacyPolicyPage')
+);
 const LegalPage = lazy(() => import('./pages/public/LegalPage'));
 const RefundPolicyPage = lazy(() => import('./pages/public/RefundPolicyPage'));
 
@@ -17,7 +19,9 @@ const RefundPolicyPage = lazy(() => import('./pages/public/RefundPolicyPage'));
 const LoginPage = lazy(() => import('./pages/public/LoginPage.jsx'));
 const RegisterPage = lazy(() => import('./pages/public/RegisterPage'));
 const VerifyEmailPage = lazy(() => import('./pages/public/VerifyEmailPage'));
-const ForgotPasswordPage = lazy(() => import('./pages/public/ForgotPasswordPage'));
+const ForgotPasswordPage = lazy(
+  () => import('./pages/public/ForgotPasswordPage')
+);
 const ResetPassworPage = lazy(() => import('./pages/public/ResetPasswordPage'));
 const VerifyOtpPage = lazy(() => import('./pages/public/VerifyOtpPage'));
 const OnboardingPage = lazy(() => import('./pages/public/OnboardingPage.jsx'));
@@ -35,45 +39,80 @@ const NotFoundPage = lazy(() => import('./pages/public/NotFoundPage'));
 const ThemePage = lazy(() => import('./pages/public/ThemePage'));
 
 // attendee
-const AttendeeDashboard = lazy(() => import('./pages/attendee/AttendeeDashboard'));
+const AttendeeDashboard = lazy(
+  () => import('./pages/attendee/AttendeeDashboard')
+);
 const MyBookingsPage = lazy(() => import('./pages/attendee/MyBookingsPage'));
-const BookingDetailPage = lazy(() => import('./pages/attendee/BookingDetailPage'));
-const BecomeOrganizerPage = lazy(() => import('./pages/attendee/BecomeOrganizerPage'));
+const BookingDetailPage = lazy(
+  () => import('./pages/attendee/BookingDetailPage')
+);
+const BecomeOrganizerPage = lazy(
+  () => import('./pages/attendee/BecomeOrganizerPage')
+);
 const MyTicketsPage = lazy(() => import('./pages/attendee/MyTicketsPage'));
 
 //profile
 const ProfilePage = lazy(() => import('./pages/profile/ProfilePage'));
 const EditProfilePage = lazy(() => import('./pages/profile/EditProfilePage'));
-const ChangePasswordPage = lazy(() => import('./pages/profile/ChangePasswordPage'));
+const ChangePasswordPage = lazy(
+  () => import('./pages/profile/ChangePasswordPage')
+);
 const ChangeEmailPage = lazy(() => import('./pages/profile/ChangeEmailPage'));
-const TicketDetailPage = lazy(() => import('./pages/attendee/TicketDetailPage'));
+const TicketDetailPage = lazy(
+  () => import('./pages/attendee/TicketDetailPage')
+);
 
 // organizer
-const OrganizerDashboard = lazy(() => import('./pages/organizer/OrganizerDashboard'));
-const ManageEventsPage = lazy(() => import('./pages/organizer/ManageEventsPage'));
+const OrganizerDashboard = lazy(
+  () => import('./pages/organizer/OrganizerDashboard')
+);
+const ManageEventsPage = lazy(
+  () => import('./pages/organizer/ManageEventsPage')
+);
 const CreateEventPage = lazy(() => import('./pages/organizer/CreateEventPage'));
 const EditEventPage = lazy(() => import('./pages/organizer/EditEventPage'));
-const EventBookingsPage = lazy(() => import('./pages/organizer/EventBookingsPage'));
+const EventBookingsPage = lazy(
+  () => import('./pages/organizer/EventBookingsPage')
+);
 const CheckinPage = lazy(() => import('./pages/organizer/CheckinPage'));
-const OrganizerEventDetailPage = lazy(() => import('./pages/organizer/OrganizerEventDetailPage'));
+const OrganizerEventDetailPage = lazy(
+  () => import('./pages/organizer/OrganizerEventDetailPage')
+);
 
 // admin
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const UsersPage = lazy(() => import('./pages/admin/UsersPage'));
 const AdminEventsPage = lazy(() => import('./pages/admin/AdminEventsPage'));
-const AdminUserDetailPage = lazy(() => import('./pages/admin/AdminUserDetailPage'));
-const OrgApplicationsPage = lazy(() => import('./pages/admin/OrgApplicationsPage'));
+const AdminUserDetailPage = lazy(
+  () => import('./pages/admin/AdminUserDetailPage')
+);
+const OrgApplicationsPage = lazy(
+  () => import('./pages/admin/OrgApplicationsPage')
+);
 
 // payment
-const PaymentCallbackPage = lazy(() => import('./pages/payment/PaymentCallbackPage'));
+const PaymentCallbackPage = lazy(
+  () => import('./pages/payment/PaymentCallbackPage')
+);
+const GuestTicketsPage = lazy(() => import('./pages/public/GuestTicketsPage'));
 import Spinner from './components/loaders/Spinner';
 
 // ── NEW IMPORTS ───────────────────────────────────────────────
-const NotificationsPage = lazy(() => import('./pages/public/NotificationsPage'));
-const MyTransactionsPage = lazy(() => import('./pages/attendee/MyTransactionsPage'));
-const OrganizerPaymentPage = lazy(() => import('./pages/organizer/OrganizerPaymentPage'));
-const OrganizerTransactionsPage = lazy(() => import('./pages/organizer/OrganizerTransactionsPage'));
-const AdminTransactionsPage = lazy(() => import('./pages/admin/AdminTransactionsPage'));
+const NotificationsPage = lazy(
+  () => import('./pages/public/NotificationsPage')
+);
+const MyTransactionsPage = lazy(
+  () => import('./pages/attendee/MyTransactionsPage')
+);
+const OrganizerPaymentPage = lazy(
+  () => import('./pages/organizer/OrganizerPaymentPage')
+);
+const OrganizerTransactionsPage = lazy(
+  () => import('./pages/organizer/OrganizerTransactionsPage')
+);
+const AdminTransactionsPage = lazy(
+  () => import('./pages/admin/AdminTransactionsPage')
+);
 const AdminPayoutsPage = lazy(() => import('./pages/admin/AdminPayoutsPage'));
 
 function RootRedirect() {
@@ -468,14 +507,9 @@ export default function AppRoutes() {
         />
 
         {/* Payment */}
-        <Route
-          path="/payment/callback"
-          element={
-            <ProtectedRoute>
-              <PaymentCallbackPage />
-            </ProtectedRoute>
-          }
-        />
+        {/* Public: guests land here after Paystack too. Logged-in verify still needs the cookie (API enforces it). */}
+        <Route path="/payment/callback" element={<PaymentCallbackPage />} />
+        <Route path="/guest/tickets/:token" element={<GuestTicketsPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
