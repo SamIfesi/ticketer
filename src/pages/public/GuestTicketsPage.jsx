@@ -13,6 +13,7 @@ import BookingsService from '../../services/bookings.service';
 import Navbar from '../../components/layout/Navbar';
 import Sidebar from '../../components/layout/Sidebar';
 import QRCodeDisplay from '../../components/tickets/QRCodeDisplay';
+import GuestDownloadButtons from '../../components/tickets/GuestDownloadButtons';
 
 export default function GuestTicketsPage() {
   const { token } = useParams();
@@ -123,7 +124,8 @@ export default function GuestTicketsPage() {
                         Already checked in
                       </p>
                     )}
-                  </div>
+
+                    <GuestDownloadButtons token={token} ticketId={t.id} />                  </div>
                 </div>
               ))}
             </div>
