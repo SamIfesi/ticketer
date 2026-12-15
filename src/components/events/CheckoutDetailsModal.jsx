@@ -48,14 +48,14 @@ export default function CheckoutDetailsModal({
   function handleSubmit() {
     const e = {};
     if (!isLoggedIn) {
-      if (buyer.name.trim().length < 2) e.buyerName = 'Enter your full name.';
+      if (buyer.name.trim().length < 3) e.buyerName = 'Enter your full name.';
       if (!EMAIL_RE.test(buyer.email.trim()))
         e.buyerEmail = 'Enter a valid email.';
     }
     attendees.forEach((a, i) => {
       const n = a.name.trim();
       const m = a.email.trim();
-      if (n && n.length < 2) e[`n${i}`] = 'Name is too short.';
+      if (n && n.length < 3) e[`n${i}`] = 'Name is too short.';
       if (m && !EMAIL_RE.test(m)) e[`m${i}`] = 'Enter a valid email.';
     });
     setErrors(e);
