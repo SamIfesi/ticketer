@@ -7,7 +7,7 @@ import {
   FileText,
   ImageIcon,
 } from 'lucide-react';
-import { downloadGuestTicket } from '../../services/guestDownload';
+import { downloadGuestTicket } from '../../services/guestDownload.service';
 import { useUiStore } from '../../store/uiStore';
 
 export default function GuestDownloadButtons({ token, ticketId }) {
