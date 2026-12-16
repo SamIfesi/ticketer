@@ -1,3 +1,7 @@
+// /guest/tickets/:token — the guest's ticket list (same look as My Tickets).
+// 1 ticket  → shown already expanded
+// 2+ tickets → shown as closed rows; "Details" opens the download page.
+
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft } from 'lucide-react';
