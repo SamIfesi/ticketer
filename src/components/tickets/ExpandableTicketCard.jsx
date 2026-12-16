@@ -222,7 +222,7 @@ function CompactRow({ ticket, gradientIndex, onExpand, expanded }) {
 }
 
 // ── Expanded ticket card (image 2 style) ──────────────────────
-function ExpandedCard({ ticket, gradientIndex, onCollapse }) {
+function ExpandedCard({ ticket, gradientIndex, onCollapse, detailsTo }) {
   const event = ticket?.event ?? {};
   // const isValid = ticket?.status === 'valid';
   const isUsed = ticket?.status === 'used';
@@ -379,7 +379,7 @@ function ExpandedCard({ ticket, gradientIndex, onCollapse }) {
         <div className="flex flex-col items-center gap-2 shrink-0 w-20">
           {/* Details link */}
           <Link
-            to={`/ticket/${ticket?.id}`}
+            to={detailsTo ?? `/ticket/${ticket?.id}`}
             className="flex flex-col items-center gap-1 text-muted hover:text-accent transition-colors"
           >
             <ExternalLink size={16} strokeWidth={2} />
@@ -395,6 +395,7 @@ function ExpandedCard({ ticket, gradientIndex, onCollapse }) {
 export default function ExpandableTicketCard({
   ticket,
   defaultExpanded = false,
+  detailsTo,
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const gradientIndex = getGradientIndex(ticket?.id);
@@ -406,7 +407,8 @@ export default function ExpandableTicketCard({
           ticket={ticket}
           gradientIndex={gradientIndex}
           onCollapse={() => setExpanded(false)}
-        />
+          detailsTo={detailsTo}        
+          />
       ) : (
         <CompactRow
           ticket={ticket}
