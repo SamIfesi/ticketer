@@ -10,6 +10,7 @@ import CenterLoader from './components/loaders/CenterLoader';
 import ToastContainer from './components/ui/ToastContainer';
 import Canonical from './components/seo/Canonical';
 import AppRoutes from './Routes';
+import { HostGate, CrossSiteLinkInterceptor,} from './components/routing/SiteRouting';
 
 function NavigationLoader() {
   const location = useLocation();
@@ -89,13 +90,18 @@ function AppShell() {
     );
   }
 
-  return <AppRoutes />;
+  return (
+    <HostGate>
+      <AppRoutes />
+    </HostGate>
+  );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <CrossSiteLinkInterceptor />
       <Canonical />
       <NavigationLoader />
       <TopBarLoader />

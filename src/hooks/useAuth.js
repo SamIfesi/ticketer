@@ -11,7 +11,12 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthService from '../services/auth.service';
 import { useAuthStore } from '../store/authStore';
-import { getDefaultPath } from '../utils/roleGuard';
+import {
+  CURRENT_SITE,
+  SITES,
+  redirectToHome,
+  siteUrl,
+} from '../utils/siteGuard';
 import { useUiStore } from '../store/uiStore';
 import { ROLES } from '../config/constants';
 import { validateEmail, validateOtp } from '../utils/validators/authValidator';
@@ -153,7 +158,7 @@ export function useAuth() {
         await AuthService.verifyEmail(otp);
         setEmailVerified();
         toastSuccess('Email verified successfully!');
-        navigate(getDefaultPath(role));
+        redirectToHome(navigate, role);
       } catch (error) {
         toastError(extractError(error));
       } finally {
@@ -195,7 +200,7 @@ export function useAuth() {
             ),
             navigate('/verify-email'))
           : (toastSuccess(data.message_hint ?? 'Welcome back!'),
-            navigate(getDefaultPath(data.user.role)));
+            redirectToHome(navigate, data.user.role));
       } catch (error) {
         toastError(extractError(error));
       } finally {
@@ -211,7 +216,12 @@ export function useAuth() {
       await AuthService.logout().catch(() => {});
     } finally {
       clearAuth();
-      navigate('/home', { replace: true });
+      // Signed out on app/admin/dev/support -> back to the public root site
+      if (CURRENT_SITE && CURRENT_SITE !== SITES.ROOT) {
+        window.location.replace(siteUrl(SITES.ROOT, '/home'));
+      } else {
+        navigate('/home', { replace: true });
+      }
     }
   }, [navigate, setLoggingOut, clearAuth]);
 
@@ -320,7 +330,7 @@ export function useAuth() {
         });
         setAuth({ user: data.user, token: data.token, isVerified: true });
         toastSuccess('Welcome! Signed in with Google.');
-        navigate(getDefaultPath(data.user.role));
+        redirectToHome(navigate, data.user.role);
       } catch (error) {
         // Login page + Google account with no Ticketer account yet:
         // send them to register (where the terms checkbox lives)

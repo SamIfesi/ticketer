@@ -1,11 +1,12 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
-import { getDefaultPath } from './utils/roleGuard';
 import { ROLES } from './config/constants';
 
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import RoleRoute from './components/auth/RoleRoute';
+import { HomeRedirect } from './components/routing/SiteRouting';
+import { CURRENT_SITE, SITES } from './utils/siteGuard';
 import Spinner from './components/loaders/Spinner';
 
 // Terms of Service and Privacy Policy
@@ -25,15 +26,16 @@ const OnboardingPage =     lazy(() => import('./pages/public/OnboardingPage.jsx'
 
 // ── Page imports ──────────────────────────────────────────────────────────────
 // public
-const HomePage =         lazy(() => import('./pages/public/HomePage'));
-const AboutPage =        lazy(() => import('./pages/public/AboutPage'));
-const ContactPage =      lazy(() => import('./pages/public/ContactPage'));
-const HowItWorksPage =   lazy(() => import('./pages/public/HowItWorksPage'));
-const EventsPage =       lazy(() => import('./pages/public/EventsPage'));
-const EventDetailPage =  lazy(() => import('./pages/public/EventDetailPage'));
-const UnauthorizedPage = lazy(() => import('./pages/public/UnauthorizedPage'));
-const NotFoundPage =     lazy(() => import('./pages/public/NotFoundPage'));
-const ThemePage =        lazy(() => import('./pages/public/ThemePage'));
+const HomePage =          lazy(() => import('./pages/public/HomePage'));
+const AboutPage =         lazy(() => import('./pages/public/AboutPage'));
+const SupportPortalPage = lazy(() => import('./pages/support/SupportPortalPage'));
+const DevPortalPage =     lazy(() => import('./pages/dev/DevPortalPage'));
+const HowItWorksPage =    lazy(() => import('./pages/public/HowItWorksPage'));
+const EventsPage =        lazy(() => import('./pages/public/EventsPage'));
+const EventDetailPage =   lazy(() => import('./pages/public/EventDetailPage'));
+const UnauthorizedPage =  lazy(() => import('./pages/public/UnauthorizedPage'));
+const NotFoundPage =      lazy(() => import('./pages/public/NotFoundPage'));
+const ThemePage =         lazy(() => import('./pages/public/ThemePage'));
 
 // attendee
 const AttendeeDashboard = lazy(
@@ -61,11 +63,11 @@ const CheckinPage =               lazy(() => import('./pages/organizer/CheckinPa
 const OrganizerEventDetailPage =  lazy(() => import('./pages/organizer/OrganizerEventDetailPage'));
 
 // admin
-const AdminDashboard =      lazy(() => import('./pages/admin/AdminDashboard'));
-const UsersPage =           lazy(() => import('./pages/admin/UsersPage'));
+const AdminDashboard =       lazy(() => import('./pages/admin/AdminDashboard'));
+const UsersPage =            lazy(() => import('./pages/admin/UsersPage'));
 const AdminEventsPage =      lazy(() => import('./pages/admin/AdminEventsPage'));
-const AdminUserDetailPage = lazy(() => import('./pages/admin/AdminUserDetailPage'));
-const OrgApplicationsPage = lazy(() => import('./pages/admin/OrgApplicationsPage'));
+const AdminUserDetailPage =  lazy(() => import('./pages/admin/AdminUserDetailPage'));
+const OrgApplicationsPage =  lazy(() => import('./pages/admin/OrgApplicationsPage'));
 
 // payment
 const PaymentCallbackPage =   lazy(() => import('./pages/payment/PaymentCallbackPage'));
@@ -89,6 +91,14 @@ function RootRedirect() {
 
   if (!_hasHydrated) return null;
 
+  // Subdomain entry points (ignored on localhost / unknown hosts)
+  if (CURRENT_SITE === SITES.SUPPORT) return <SupportPortalPage />;
+  if (CURRENT_SITE === SITES.ADMIN)
+    return <Navigate to="/admin/dashboard" replace />;
+  if (CURRENT_SITE === SITES.DEV) return <Navigate to="/dev" replace />;
+  if (CURRENT_SITE === SITES.APP && !token)
+    return <Navigate to="/login" replace />;
+
   if (!token) {
     return hasSeenOnboarding ? (
       <Navigate to="/home" replace />
@@ -97,7 +107,7 @@ function RootRedirect() {
     );
   }
   if (!isVerified) return <Navigate to="/verify-email" replace />;
-  return <Navigate to={getDefaultPath(user?.role)} replace />;
+  return <HomeRedirect role={user?.role} />;
 }
 
 function GuestOnly({ children }) {
@@ -107,7 +117,7 @@ function GuestOnly({ children }) {
 
   if (!token) return children;
   if (!isVerified) return <Navigate to="/verify-email" replace />;
-  return <Navigate to={getDefaultPath(user?.role)} replace />;
+  return <HomeRedirect role={user?.role} />;
 }
 
 // AppRoutes
@@ -142,7 +152,8 @@ export default function AppRoutes() {
         {/* Public */}
         <Route path="/home" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact" element={<SupportPortalPage />} />
+        <Route path="/support" element={<SupportPortalPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/events/:id" element={<EventDetailPage />} />
@@ -476,6 +487,18 @@ export default function AppRoutes() {
         <Route
           path="/guest/tickets/:token/:ticketId"
           element={<GuestTicketDetailPage />}
+        />
+
+        {/* Dev portal (dev.ticketer.com.ng) */}
+        <Route
+          path="/dev"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowed={[ROLES.DEV]}>
+                <DevPortalPage />
+              </RoleRoute>
+            </ProtectedRoute>
+          }
         />
 
         {/* Payment */}

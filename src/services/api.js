@@ -2,6 +2,7 @@ import axios from 'axios';
 import { useLoaderStore } from '../store/loaderStore';
 import { useAuthStore } from '../store/authStore';
 import { BASE_URL } from '../config/constants';
+import { loginUrl } from '../utils/siteGuard';
 
 const SLOW_THRESHOLD_MS = 1200;
 
@@ -92,7 +93,7 @@ api.interceptors.response.use(
 
       if (!isAuthEndpoint && !isAlreadyOnLogin && hadToken) {
         useAuthStore.getState().clearAuth();
-        window.location.href = '/login';
+        window.location.href = loginUrl();
       }
     }
 
