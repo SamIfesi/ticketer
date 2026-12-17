@@ -568,8 +568,8 @@ export const SITES = {
   ROOT: 'root',
   APP: 'app',
   SUPPORT: 'support',
-  ADMIN: import.meta.env.VITE_ADMIN,
-  DEV: import.meta.env.VITE_D,
+  ADMIN: 'admin',
+  DEV: 'dev',
 };
 
 export const SUBDOMAIN = {

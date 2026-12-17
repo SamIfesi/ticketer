@@ -1,7 +1,7 @@
 // Subdomain routing pieces. All of them do nothing when CURRENT_SITE is null
 // (local dev / unknown hosts), so the app behaves as a single-origin SPA there.
 
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import Spinner from '../loaders/Spinner';
 import { useAuthStore } from '../../store/authStore';
@@ -11,8 +11,12 @@ import {
   siteUrl,
   siteAllowsRole,
   homeTargetForRole,
+  isAppPublicPath,
 } from '../../utils/siteGuard';
 import { SITES } from '../../config/constants';
+
+const UnauthorizedPage = lazy(() => import('../../pages/public/UnauthorizedPage'));
+const NotFoundPage = lazy(() => import('../../pages/public/NotFoundPage'));
 
 // Full page navigation to another host. `replace` keeps the Back button from
 // bouncing the user straight back into the redirect.
@@ -22,7 +26,7 @@ export function ExternalRedirect({ url }) {
   }, [url]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
+    <div data-redirect={url} className="min-h-screen flex items-center justify-center">
       <Spinner size={35} className="text-accent" />
     </div>
   );
@@ -83,6 +87,17 @@ export function CrossSiteLinkInterceptor() {
   return null;
 }
 
+// Shown on admin.* / dev.* to a signed-in user whose role isn't allowed there:
+// a 403 page on admin.*, and a plain 404 on dev.* so it stays hidden.
+function SiteDenied() {
+  const Page = CURRENT_SITE === SITES.DEV ? NotFoundPage : UnauthorizedPage;
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <Page />
+    </Suspense>
+  );
+}
+
 // Wraps <Routes>. Runs on every location change and decides, before any page
 // renders, whether this host may serve this path to this user:
 //   1. Path belongs to another site  -> full redirect to that site.
@@ -105,6 +120,12 @@ export function HostGate({ children }) {
     return <ExternalRedirect url={siteUrl(owner, pathname + search + hash)} />;
   }
 
+  // 1b. app.* is a workspace, not a public site: signed-out visitors only get
+  //     the auth pages (+ guest tickets / payment callback / legal pages).
+  if (CURRENT_SITE === SITES.APP && !token && !isAppPublicPath(pathname)) {
+    return <Navigate to="/login" replace />;
+  }
+
   // 2. Signed-in visitors don't sit on the marketing landing
   if (
     CURRENT_SITE === SITES.ROOT &&
@@ -123,13 +144,9 @@ export function HostGate({ children }) {
     if (!isVerified) {
       return <ExternalRedirect url={siteUrl(SITES.APP, '/verify-email')} />;
     }
+    // Signed in but not allowed here: show a denied page, don't redirect.
     if (!siteAllowsRole(CURRENT_SITE, user?.role)) {
-      const target = homeTargetForRole(user?.role);
-      return (
-        <ExternalRedirect
-          url={target.external ? target.url : siteUrl(SITES.APP, '/')}
-        />
-      );
+      return <SiteDenied />;
     }
   }
 

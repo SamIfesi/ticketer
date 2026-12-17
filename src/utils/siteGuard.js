@@ -15,10 +15,15 @@
 import { ROLES, SITES, SUBDOMAIN } from '../config/constants';
 import { getDefaultPath } from './roleGuard';
 
-// Registrable domains we serve (matches DomainResolver::BASE_DOMAINS on the API).
-// const link = import.meta.env.VITE_LINK;
-const BASE_DOMAINS = import.meta.env.VITE_ROOT_URL || 'ticketer.website';
-const DEFAULT_BASE = import.meta.env.VITE_ROOT_URL;
+const ENV_BASE = String(import.meta.env.VITE_ROOT_URL || '')
+  .trim()
+  .toLowerCase()
+  .replace(/^https?:\/\//, '')
+  .replace(/\/.*$/, '');
+const BASE_DOMAINS = [
+  ...new Set([ENV_BASE, 'ticketer.com.ng', 'ticketer.website'].filter(Boolean)),
+];
+const DEFAULT_BASE = ENV_BASE || 'ticketer.com.ng';
 
 function parseHost(hostname) {
   const host = (hostname || '').toLowerCase();
@@ -66,6 +71,16 @@ const APP_PATHS =
 
 // Entry points that every site renders itself.
 const EVERYWHERE = new Set(['/', '/unauthorized']);
+
+// Paths a signed-out visitor may open on app.* (everything else -> /login).
+// Guest ticket links and the Paystack callback are sent to people who may
+// never have an account, so they stay reachable.
+const APP_PUBLIC_PATHS =
+  /^\/(login|register|forgot-password|verify-otp|reset-password|guest|payment|terms|privacy|legal|refund-policy|unauthorized)(\/|$)/;
+
+export function isAppPublicPath(pathname) {
+  return APP_PUBLIC_PATHS.test(pathname);
+}
 
 /** The site that should serve `pathname`. null when not enforcing. */
 export function siteForPath(pathname, currentSite = CURRENT_SITE) {
