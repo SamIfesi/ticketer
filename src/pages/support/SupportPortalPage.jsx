@@ -5,7 +5,8 @@
 
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import ContactPage from '../public/ContactPage';
-import { CURRENT_SITE, SITES, siteUrl } from '../../utils/siteGuard';
+import { CURRENT_SITE, siteUrl } from '../../utils/siteGuard';
+import { SITES } from '../../config/constants';
 
 export default function SupportPortalPage() {
   if (CURRENT_SITE !== SITES.SUPPORT) return <ContactPage />;

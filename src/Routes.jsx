@@ -1,12 +1,12 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
-import { ROLES } from './config/constants';
+import { ROLES, SITES } from './config/constants';
 
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import RoleRoute from './components/auth/RoleRoute';
 import { HomeRedirect } from './components/routing/SiteRouting';
-import { CURRENT_SITE, SITES } from './utils/siteGuard';
+import { CURRENT_SITE } from './utils/siteGuard';
 import Spinner from './components/loaders/Spinner';
 
 // Terms of Service and Privacy Policy

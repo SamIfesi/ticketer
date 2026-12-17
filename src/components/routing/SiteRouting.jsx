@@ -7,12 +7,12 @@ import Spinner from '../loaders/Spinner';
 import { useAuthStore } from '../../store/authStore';
 import {
   CURRENT_SITE,
-  SITES,
   siteForPath,
   siteUrl,
   siteAllowsRole,
   homeTargetForRole,
 } from '../../utils/siteGuard';
+import { SITES } from '../../config/constants';
 
 // Full page navigation to another host. `replace` keeps the Back button from
 // bouncing the user straight back into the redirect.

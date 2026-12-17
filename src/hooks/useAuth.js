@@ -13,12 +13,11 @@ import AuthService from '../services/auth.service';
 import { useAuthStore } from '../store/authStore';
 import {
   CURRENT_SITE,
-  SITES,
   redirectToHome,
   siteUrl,
 } from '../utils/siteGuard';
 import { useUiStore } from '../store/uiStore';
-import { ROLES } from '../config/constants';
+import { ROLES, SITES } from '../config/constants';
 import { validateEmail, validateOtp } from '../utils/validators/authValidator';
 
 export function useAuth() {
