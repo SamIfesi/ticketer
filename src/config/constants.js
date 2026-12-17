@@ -563,3 +563,19 @@ export const HELP_RESOURCES = [
     to: '/how-it-works',
   },
 ];
+
+export const SITES = {
+  ROOT: 'root',
+  APP: 'app',
+  SUPPORT: 'support',
+  ADMIN: import.meta.env.VITE_ADMIN,
+  DEV: import.meta.env.VITE_D,
+};
+
+export const SUBDOMAIN = {
+  [SITES.ROOT]: '',
+  [SITES.APP]: 'app',
+  [SITES.SUPPORT]: 'support',
+  [SITES.ADMIN]: 'admin',
+  [SITES.DEV]: 'dev',
+};
